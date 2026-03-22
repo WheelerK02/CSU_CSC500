@@ -1,0 +1,15 @@
+#This assigment is designed to have two numbers input; once input have a program that multiples and divides them
+print('Welcome to Multiplication and Division Made Easy')
+# I put this in here becasue if you divide by 0 it will error out and attempting to help people
+print('Your second number cannot be zero; since division by zero is no possible')
+#Each number is input here as intigers
+num_1 = int((input("First Number: ")))
+num_2 = int((input('Second Number: ')))
+#Attempting a while statement to keep the program going but not sure how.
+while num_2 == 0:
+    print('Please enter a number that is not ZERO!')
+    num_2 = int((input('Second Number: ')))
+print(num_1, '*', num_2, '=', (num_1 * num_2))
+print(num_1, '/',  num_2, '=', num_1 / num_2)
+print('Thank you for using Multicplication and Division Made Easy')
+#I used Python Crash Course pages 113 to 119 to better understand the inputs and using a WHILE statement.

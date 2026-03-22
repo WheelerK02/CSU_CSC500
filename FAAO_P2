@@ -1,0 +1,49 @@
+print("Welcome to the MADMATHMAN Trial Version!")
+
+history = [] 
+count = 0    
+
+while count < 5:
+    print(f"\n--- Calculation {count + 1} of 5 ---")
+    
+    num_1 = int(input("First Number: "))
+    num_2 = int(input("Second Number: "))
+    
+    while num_2 == 0:
+        print('Please enter a number that is not ZERO!')
+        num_2 = int(input('Second Number: '))
+        
+    mult_result = num_1 * num_2
+    div_result = num_1 / num_2
+    
+    # Show each calculation exactly as it occurs
+    print(f"[*] {num_1} * {num_2} = {mult_result}")
+    print(f"[*] {num_1} / {num_2} = {div_result}")
+    
+    # Store it in memory
+    equation_record = f"Run {count + 1}: {num_1} * {num_2} = {mult_result} AND {num_1} / {num_2} = {div_result}"
+    history.append(equation_record)
+    
+    count += 1 
+    
+    # Check if we should ask the user to continue (skip asking if they just hit the limit of 5)
+    if count < 5:
+        choice = input("\nPress ENTER to do another, or type 'Q' and press Enter to quit: ")
+        
+        # The .lower() makes sure it works whether they type 'Q' or 'q'
+        if choice.lower() == 'q':
+            print("\nEnding trial early...")
+            break # This command immediately breaks you out of the 'while' loop
+
+# --- The Roll-Up ---
+# This code runs when the loop finishes (either by hitting 5, or by the user pressing 'Q')
+
+print("\n*** MADMATHMAN TRIAL SUMMARY ***")
+for record in history:
+    print(record)
+
+# Provide the paywall message only if they actually consumed all 5 tries
+if count == 5:
+    print("\nTrial limit reached! To do more, please submit payment to MADMATHMAN@PAY.ME.COM")
+else:
+    print("\nThank you for trying MADMATHMAN!")
